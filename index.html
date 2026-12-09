@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E7D6BE">
+  <meta name="description" content="365 лични послания, по едно за всеки ден.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="365 Reasons">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css?v=11">
+  <title>365 Reasons</title>
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="welcome-screen" class="screen welcome-screen" aria-labelledby="welcome-title">
+      <div class="welcome-photo" role="img" aria-label="Снимка на нашето семейство"></div>
+      <div class="welcome-content">
+        <div class="glass welcome-card">
+          <p class="eyebrow">365 REASONS</p>
+          <h1 id="welcome-title">365 причини да те обичам толкова много</h1>
+          <span class="ornament" aria-hidden="true"></span>
+          <p class="subtitle">Всеки ден обичан и ценен</p>
+          <button class="primary-button" data-action="today">Отвори днешното послание</button>
+          <p class="welcome-note">Една година, едно лично послание за всеки ден.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="daily-screen" class="screen interior-screen daily-screen" aria-labelledby="daily-heading" hidden>
+      <header class="topbar glass">
+        <button class="icon-button" data-action="home" aria-label="Начало" title="Начало">⌂</button>
+        <div class="brand">
+          <p class="eyebrow">365 REASONS</p>
+          <h1 id="daily-heading">Всеки ден обичан и ценен</h1>
+        </div>
+        <button class="icon-button" data-action="settings" aria-label="Настройки" title="Настройки">⚙</button>
+      </header>
+      <article id="daily-card" class="message-card glass"></article>
+      <nav class="bottom-nav glass" aria-label="Навигация">
+        <button class="nav-button active" data-action="today"><span>✦</span><small>Днес</small></button>
+        <button class="nav-button" data-action="archive"><span>▤</span><small>Архив</small></button>
+        <button class="nav-button" data-action="settings"><span>⚙</span><small>Настройки</small></button>
+      </nav>
+    </section>
+
+    <section id="archive-screen" class="screen interior-screen archive-screen" aria-labelledby="archive-heading" hidden>
+      <header class="topbar glass">
+        <button class="icon-button" data-action="home" aria-label="Начало" title="Начало">⌂</button>
+        <div class="brand">
+          <p class="eyebrow">365 REASONS</p>
+          <h1 id="archive-heading">Архив</h1>
+        </div>
+        <button class="icon-button" data-action="today" aria-label="Към днешното послание" title="Днес">✦</button>
+      </header>
+      <p class="section-intro">Посланията, които вече са твои.</p>
+      <p id="archive-count" class="archive-count"></p>
+      <div id="archive-list" class="archive-list"></div>
+      <nav class="bottom-nav glass" aria-label="Навигация">
+        <button class="nav-button" data-action="today"><span>✦</span><small>Днес</small></button>
+        <button class="nav-button active" data-action="archive"><span>▤</span><small>Архив</small></button>
+        <button class="nav-button" data-action="settings"><span>⚙</span><small>Настройки</small></button>
+      </nav>
+    </section>
+
+    <section id="detail-screen" class="screen interior-screen detail-screen" aria-labelledby="detail-heading" hidden>
+      <header class="topbar glass">
+        <button class="icon-button" data-action="archive" aria-label="Назад към архива" title="Архив">←</button>
+        <div class="brand">
+          <p class="eyebrow">АРХИВ</p>
+          <h1 id="detail-heading">Послание</h1>
+        </div>
+        <button class="icon-button" data-action="today" aria-label="Към днешното послание" title="Днес">✦</button>
+      </header>
+      <article id="detail-card" class="message-card glass"></article>
+      <div class="detail-controls">
+        <button class="secondary-button" data-action="older">← По-старо</button>
+        <button class="secondary-button" data-action="newer">По-ново →</button>
+      </div>
+      <button class="text-button return-today" data-action="today">Към днешното послание</button>
+    </section>
+
+    <section id="settings-screen" class="screen interior-screen settings-screen" aria-labelledby="settings-heading" hidden>
+      <header class="topbar glass">
+        <button class="icon-button" data-action="home" aria-label="Начало" title="Начало">⌂</button>
+        <div class="brand">
+          <p class="eyebrow">365 REASONS</p>
+          <h1 id="settings-heading">Настройки</h1>
+        </div>
+        <button class="icon-button" data-action="today" aria-label="Към днешното послание" title="Днес">✦</button>
+      </header>
+      <div class="settings-card glass">
+        <p class="eyebrow">ТВОЯТА ГОДИНА</p>
+        <h2>Начална дата</h2>
+        <p id="start-date-label" class="settings-copy"></p>
+        <p class="settings-copy">Посланието за деня се определя от тази дата и се пази на това устройство.</p>
+        <div class="settings-divider"></div>
+        <h2>Добавяне към началния екран</h2>
+        <ol class="install-steps">
+          <li>Отвори тази страница в Safari на iPhone.</li>
+          <li>Натисни бутона за споделяне <span aria-label="Споделяне">□↑</span>.</li>
+          <li>Избери „Добави към началния екран“ и потвърди.</li>
+        </ol>
+        <p class="settings-copy">След първото зареждане приложението и посланията са достъпни и офлайн.</p>
+        <button class="primary-button settings-home" data-action="home">Към началния екран</button>
+      </div>
+      <nav class="bottom-nav glass" aria-label="Навигация">
+        <button class="nav-button" data-action="today"><span>✦</span><small>Днес</small></button>
+        <button class="nav-button" data-action="archive"><span>▤</span><small>Архив</small></button>
+        <button class="nav-button active" data-action="settings"><span>⚙</span><small>Настройки</small></button>
+      </nav>
+    </section>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden></div>
+  </main>
+  <script src="./app.js?v=12" defer></script>
+</body>
+</html>

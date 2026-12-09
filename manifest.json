@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "365 Reasons",
+  "short_name": "365 Reasons",
+  "description": "Всеки ден обичан и ценен.",
+  "lang": "bg",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E7D6BE",
+  "theme_color": "#E7D6BE",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
